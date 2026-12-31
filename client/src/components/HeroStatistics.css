@@ -1,0 +1,40 @@
+.hero-statistics {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0 0.7rem 0.7rem;
+  font-size: 0.7rem;
+}
+.hero-statistics div,
+.hero-statistics dd {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.hero-statistics dt {
+  width: 2.4em;
+  color: var(--muted-text);
+  font-weight: 700;
+}
+.hero-statistics dd {
+  flex: 1;
+  margin: 0;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+.hero-statistics abbr {
+  text-decoration: none;
+}
+.hero-statistics .bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  overflow: hidden;
+}
+.hero-statistics .bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--orange), var(--gold));
+}

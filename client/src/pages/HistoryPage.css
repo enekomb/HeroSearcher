@@ -1,0 +1,75 @@
+.history-page .summary {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.history-page .summary span {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+}
+.history-page .summary .win,
+.matches .win strong {
+  color: var(--green);
+}
+.history-page .summary .loss,
+.matches .loss strong {
+  color: var(--light-red);
+}
+
+.matches {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.matches details {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--light-red);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.matches details.win {
+  border-left-color: var(--green);
+}
+.matches summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+}
+.matches summary::before {
+  content: "▸";
+  color: var(--muted-text);
+}
+.matches details[open] summary::before {
+  content: "▾";
+}
+.matches time {
+  margin-left: auto;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+.matches table {
+  width: 100%;
+  padding: 0 1rem 0.9rem;
+  font-size: 0.9rem;
+  text-align: left;
+}
+.matches th {
+  padding-right: 0.8rem;
+  color: var(--muted-text);
+}
+.matches td {
+  padding: 0.3rem 0.5rem 0.3rem 0;
+  color: var(--muted-text);
+}
+.matches td.winner {
+  color: var(--text);
+  font-weight: 700;
+}

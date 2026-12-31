@@ -1,0 +1,98 @@
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.15s ease;
+}
+.hero-card:hover {
+  transform: translateY(-4px);
+}
+.hero-card-picture {
+  position: relative;
+}
+.hero-card header {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  padding: 0.6rem 0.7rem 0.4rem;
+}
+.hero-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  overflow-wrap: anywhere;
+}
+.hero-card footer {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding: 0 0.7rem 0.7rem;
+}
+
+.hero-average,
+.deck-label {
+  position: absolute;
+  top: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  color: var(--dark-text);
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+}
+.hero-average {
+  right: 0.5rem;
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+}
+.deck-label {
+  left: 0.5rem;
+  background: var(--green);
+  font-size: 0.7rem;
+}
+.hero-score {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(5 7 13 / 0.85);
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+@media (max-width: 420px) {
+  .hero-score {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+.total-power {
+  padding: 0.05rem 0.45rem;
+  border: 1px solid rgb(255 206 71 / 0.35);
+  border-radius: 999px;
+  background: rgb(255 206 71 / 0.14);
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-card.in-deck,
+.hero-card.winner {
+  border-color: var(--green);
+  box-shadow:
+    0 0 0 2px rgb(63 185 80 / 0.45),
+    var(--shadow);
+}
+.hero-card.winner .hero-score {
+  background: var(--green);
+  color: var(--dark-text);
+}
+.hero-card.loser {
+  opacity: 0.6;
+}

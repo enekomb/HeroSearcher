@@ -1,83 +1,80 @@
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import MainLogin from './auth/MainLogin';
-import SearchPage from './components/SearchPage';
-import About from './components/About';
-import FavoritesPage from './components/FavoritesPage'; 
-import Home from './components/Home'; 
-import ProtectedRoute from './components/ProtectedRoute'; 
-import RedirectIfAuthenticated from './components/RedirectIfAuthenticated'; 
-import NotFound from './components/NotFound';
-import './Stylesheets/App.css'; 
-import { auth } from './auth';
+import React, { useEffect } from "react";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import Navigation from "./components/Navigation";
+import { TEXTS, describeError } from "./i18n/texts";
+import useTranslate from "./i18n/useTranslate";
+import AboutPage from "./pages/AboutPage";
+import CollectionPage from "./pages/CollectionPage";
+import FavouritesPage from "./pages/FavouritesPage";
+import HistoryPage from "./pages/HistoryPage";
+import HomePage from "./pages/HomePage";
+import NotFoundPage from "./pages/NotFoundPage";
+import PlayPage from "./pages/PlayPage";
+import SearchPage from "./pages/SearchPage";
+import SignInPage from "./pages/SignInPage";
+import { SessionProvider, useSession } from "./session";
 
-const App = () => 
-{
-	const [user, setUser] = useState(null);
-	const [loading, setLoading] = useState(true);
-	useEffect(() => 
-	{
-		const unsubscribe = auth.onAuthStateChanged((currentUser) => 
-		{
-			setUser(currentUser);
-			setLoading(false);
-		});
-		return () => unsubscribe();
-	}, []);
-	if (loading) 
-		{return <div>Loading...</div>;}
-	return (
-		<Router>
-			<Navbar user={user} />
-			<Routes>
-				<Route 
-					path="/" 
-					element=
-					{
-						<RedirectIfAuthenticated user={user}>
-							<Home user={user} />
-						</RedirectIfAuthenticated>
-					}/>
-				<Route 
-					path="/login" 
-					element=
-					{
-						<RedirectIfAuthenticated user={user}>
-							<MainLogin />
-						</RedirectIfAuthenticated>
-					}/>
-				<Route 
-					path="/search" 
-					element=
-					{
-						<ProtectedRoute user={user}>
-							<SearchPage user={user} />
-						</ProtectedRoute>
-					}/>
-				<Route 
-					path="/about" 
-					element=
-					{
-						<ProtectedRoute user={user}>
-							<About user={user} />
-						</ProtectedRoute>
-					}/>
-				<Route 
-					path="/favorites" 
-					element=
-					{
-						<ProtectedRoute user={user}>
-							<FavoritesPage user={user} />
-						</ProtectedRoute>
-					}/>
-				<Route 
-					path="*" 
-					element={<NotFound user={user} />} 
-				/>
-			</Routes>
-		</Router>
-	);
-};
+/** Pages for people who have signed in. */
+function PrivatePages() {
+  const { user } = useSession();
+  return user ? <Outlet /> : <Navigate to="/login" replace />;
+}
 
-export default App;
+function Pages() {
+  const translate = useTranslate();
+  const { user, error, isLoading } = useSession();
+
+  if (isLoading) {
+    return (
+      <p className="notice" role="status">
+        {translate(TEXTS.app.loading)}
+      </p>
+    );
+  }
+  if (error) {
+    return (
+      <div className="notice error" role="alert">
+        <p>{describeError(error, translate)}</p>
+        <button type="button" className="primary-button" onClick={() => window.location.reload()}>
+          {translate(TEXTS.app.tryAgain)}
+        </button>
+      </div>
+    );
+  }
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/login" element={user ? <Navigate to="/cards" replace /> : <SignInPage />} />
+      <Route element={<PrivatePages />}>
+        <Route path="/cards" element={<CollectionPage />} />
+        <Route path="/play" element={<PlayPage />} />
+        <Route path="/history" element={<HistoryPage />} />
+        <Route path="/search" element={<SearchPage />} />
+        <Route path="/favourites" element={<FavouritesPage />} />
+      </Route>
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+}
+
+export default function App() {
+  const translate = useTranslate();
+  useEffect(() => {
+    document.title = translate(TEXTS.app.title);
+  });
+
+  return (
+    <SessionProvider>
+      <BrowserRouter basename={process.env.PUBLIC_URL}>
+        <a className="skip-link" href="#content">
+          {translate(TEXTS.navigation.skipToContent)}
+        </a>
+        <Navigation />
+        <main id="content" tabIndex={-1}>
+          <Pages />
+        </main>
+      </BrowserRouter>
+    </SessionProvider>
+  );
+}

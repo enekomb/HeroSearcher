@@ -1,0 +1,11 @@
+.hero-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+.hero-initial {
+  font-size: 46px;
+  font-weight: 900;
+  text-anchor: middle;
+}

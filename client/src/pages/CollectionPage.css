@@ -1,0 +1,25 @@
+.shop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.shop .coins {
+  font-size: 1.15rem;
+}
+.deck-status {
+  margin: 0 0 1.2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.deck-status strong {
+  margin-right: 0.6rem;
+}
+.deck-status.ready {
+  border-color: var(--green);
+}
+.deck-status.ready strong {
+  color: var(--green);
+}

@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -10,27 +7,57 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+/// A player. Guests have no password and are deleted when their session expires.
 model User {
-  id          String     @id @default(uuid())
-  email       String     @unique
-  displayName String?
-  createdAt   DateTime   @default(now())
-  favorites   Favorite[]
+  id           String      @id @default(uuid())
+  nickname     String      @unique
+  passwordHash String?     @map("password")
+  isGuest      Boolean     @default(false)
+  coins        Int         @default(200)
+  createdAt    DateTime    @default(now())
+  cards        Card[]
+  matches      Match[]
+  favourites   Favourite[]
 }
 
-model Favorite {
+/// A card that belongs to a player. Its hero is in source/catalogue.json.
+model Card {
+  id           Int      @id @default(autoincrement())
+  userId       String
+  heroId       Int
+  inDeck       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Match {
   id         String   @id @default(uuid())
   userId     String
-  name       String
-  image      String
-  intelligence String?
-  strength   String?
-  speed      String?
-  durability String?
-  power      String?
-  combat     String?
+  /// "win" or "loss"
+  result     String
+  playerWins Int
+  rivalWins  Int
+  /// What the coins of the player really changed: they never go below zero.
+  coinChange Int      @map("coinsDelta")
+  coinsAfter Int
+  /// JSON with the heroes, their scores and the winner of every round.
+  rounds     String   @map("detail")
   createdAt  DateTime @default(now())
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+model Favourite {
+  id           Int      @id @default(autoincrement())
+  userId       String
+  heroId       Int
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, heroId])
+  @@index([userId])
+  @@map("Favorite")
 }

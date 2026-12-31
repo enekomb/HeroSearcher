@@ -1,0 +1,205 @@
+:root {
+  --background: #05070d;
+  --panel: rgb(20 25 36 / 0.8);
+  --strong-panel: rgb(16 20 30 / 0.94);
+  --border: rgb(255 255 255 / 0.14);
+  --text: #e9eef6;
+  --muted-text: #a9b4c3;
+  --dark-text: #171000;
+  --gold: #ffce47;
+  --orange: #ff9f1c;
+  --green: #3fb950;
+  --red: #e23636;
+  --light-red: #ff7b72;
+  --radius: 16px;
+  --shadow: 0 10px 40px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+/* Its own layer: iPhones do not support fixed backgrounds. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(5 7 13 / 0.1), rgb(5 7 13 / 0.55)),
+    url("../images/night-sky.svg") center / cover;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+a {
+  color: inherit;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--text);
+  font: inherit;
+}
+input::placeholder {
+  color: var(--muted-text);
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  background: var(--gold);
+  color: var(--dark-text);
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 5% 4rem;
+}
+.text-page {
+  max-width: 760px;
+}
+.text-page h2 {
+  margin-top: 2rem;
+}
+.text-page address {
+  font-style: normal;
+}
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.page-header p {
+  margin: 0.25rem 0 0;
+  color: var(--muted-text);
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-block;
+  padding: 0.7em 1.5em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.primary-button {
+  background: linear-gradient(135deg, var(--gold), var(--orange)) border-box;
+  color: var(--dark-text);
+}
+.secondary-button {
+  border-color: var(--border);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--text);
+}
+.primary-button:hover:enabled,
+a.primary-button:hover {
+  filter: brightness(1.1);
+}
+.secondary-button:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+.card-button {
+  padding: 0.6rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.08);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.card-button:hover:enabled {
+  border-color: var(--gold);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.coins {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgb(255 206 71 / 0.35);
+  border-radius: 999px;
+  background: rgb(255 206 71 / 0.12);
+  color: var(--gold);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.notice {
+  max-width: 680px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: center;
+}
+.notice h1 {
+  margin-bottom: 1.5rem;
+}
+.notice.error,
+.form-error {
+  border-color: var(--light-red);
+  color: var(--light-red);
+}
+.small-print {
+  max-width: 720px;
+  margin: 1.5rem auto 0;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

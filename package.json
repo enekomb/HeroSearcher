@@ -1,15 +1,13 @@
 {
-  "name": "hero-searcher-monorepo",
+  "name": "hero-searcher",
   "version": "1.0.0",
-  "description": "HeroSearcher - Professional Portfolio Project with SQLite, React, and Express",
+  "description": "Hero search and card game",
   "private": true,
   "scripts": {
-    "install-all": "npm install && cd api && npm install --legacy-peer-deps && cd ../client && npm install --legacy-peer-deps",
-    "dev": "concurrently \"npm run dev:api\" \"npm run dev:client\"",
-    "dev:api": "cd api && npm run dev",
-    "dev:client": "cd client && npm start",
-    "build": "cd client && npm run build",
-    "test": "cd client && npm test"
+    "install:all": "npm install && npm install --prefix api && npm install --prefix client",
+    "dev": "concurrently \"npm run dev --prefix api\" \"npm start --prefix client\"",
+    "build": "npm run build --prefix client",
+    "test": "npm test --prefix api"
   },
   "keywords": [
     "hero",

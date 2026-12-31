@@ -1,0 +1,23 @@
+.language-switch {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+}
+.language-switch button {
+  padding: 0.5rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  font-family: inherit;
+  cursor: pointer;
+}
+.language-switch button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.2);
+}
