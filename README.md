@@ -25,6 +25,9 @@ docker compose up
 
 The first time it takes a few minutes. Then open <http://localhost:8080>. You can play as a guest, and your cards stay in your computer. `docker compose down -v` deletes everything.
 
+Is port 8080 busy? `PORT=9090 docker compose up`. It is made to try it on your computer: before putting it on the internet, limit the
+requests that each visitor can make.
+
 ## How it is built
 
 The first heroes came from comics, through an external service. Now the catalogue is my own: 201 characters of the public domain,
@@ -49,7 +52,7 @@ same time cannot spend the same coins twice.
 
 ## Without Docker
 
-Needs Node.js 22 or later.
+Needs Node.js 22 or later. On Windows, write it in [WSL](https://learn.microsoft.com/windows/wsl/install) or in Git Bash.
 
 ```bash
 npm run install:all
