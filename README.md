@@ -1,192 +1,102 @@
-# HeroSearcher 🦸‍♂️
+# HeroSearcher
 
-[![License: ISC](https://img.shields.io/badge/License-ISC_2026-blue.svg)](https://opensource.org/licenses/ISC)
-[![Node.js](https://img.shields.io/badge/Node.js-18+-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-4.18-000000.svg?logo=express&logoColor=white)](https://expressjs.com/)
-[![React](https://img.shields.io/badge/React-18.3.1-61DAFB.svg?logo=react&logoColor=black)](https://reactjs.org/)
-[![Prisma](https://img.shields.io/badge/Prisma-5.22-2D3748.svg?logo=prisma&logoColor=white)](https://www.prisma.io/)
-[![SQLite](https://img.shields.io/badge/SQLite-3-003B57.svg?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+**A hero search that ended up being a card game.**
 
-> **HeroSearcher** is a full‑stack superhero and villain search engine with authentication, favorites management, and a modern monorepo architecture using React, Express, Prisma, and SQLite.
+CODE4JOBS · January 2022 · Solo · React, Express, Prisma, SQLite · In Spanish, Basque and English
 
-_Live demo: Coming soon._
+![The cards of a player: five heroes with their portraits and powers](.github/cover.webp)
 
----
+## Where it comes from
 
-## 📘 Project Description
+The idea was simple: ask an external service for superhero data and show it well. You typed a name and got their powers.
 
-**HeroSearcher** showcases professional full‑stack patterns through a search experience for comic characters.  
-Users authenticate, explore heroes and villains via the Superhero API, and persist their favorite characters and power stats in a relational SQLite database behind a secure Express API.
+A search box runs out of tricks quickly, so it grew. The same figures for strength, speed or intelligence are good for playing: now
+you collect cards, buy and sell them, and fight with them to win coins.
 
----
+## Try it
 
-## ✨ Key Features
-
-- **Hero Search Engine**: Search an extensive catalog of superheroes and villains using the public Superhero API.
-- **Random Hero Carousel**: Browse a rotating carousel of random characters directly from the home screen.
-- **Favorites Management**: Add heroes to a personal favorites list backed by a relational database.
-- **Authentication Flow**: Auth integration (via Firebase-style `auth` module) with protected and public routes.
-- **Character Power Stats**: Store and display detailed power statistics (intelligence, strength, speed, durability, power, combat).
-- **Responsive UI**: Optimized for desktop and mobile viewing.
-- **Monorepo Setup**: Unified root scripts orchestrate both API and React client.
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**
-  - **React 18.3.1** with functional components and hooks
-  - **React Router 6** for client-side routing
-  - **CSS3** with custom stylesheets
-  - **Superhero API** as the external data source
-
-- **Backend**
-  - **Node.js 18+**
-  - **Express 4.18**
-  - **Helmet** for HTTP header hardening
-  - **CORS** for cross-origin configuration
-
-- **Database**
-  - **SQLite 3** as the relational data store
-  - **Prisma ORM 5.22** with migrations and a type-safe client
-  - Schema:
-    - `User` with `favorites` relation
-    - `Favorite` with hero name, image, and power stats
-
-- **Developer Tooling**
-  - **Concurrently** for running API and client together
-  - **Nodemon** for auto-reloading the API
-  - **dotenv** for environment variable management
-
----
-
-## 🚀 Getting Started
-
-### ✅ Prerequisites
-
-- **Node.js** 18+  
-- **npm** 9+  
-
-### 💾 Installation & Setup
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/enekomb/HeroSearcher.git
-   cd HeroSearcher
-   ```
-
-2. **Install all dependencies (root, API, client)**
-
-   ```bash
-   npm run install-all
-   ```
-
-3. **Configure environment variables**
-
-   Create a root `.env` file from the example and add your Superhero API configuration:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   Minimal required variables:
-
-   ```env
-   REACT_APP_SUPERHERO_API_KEY=your_api_key_here
-   REACT_APP_API_URL=http://localhost:3001
-   ```
-
-4. **Initialize the database**
-
-   ```bash
-   cd api
-   npx prisma migrate dev
-   cd ..
-   ```
-
-5. **Start the development environment**
-
-   ```bash
-   npm run dev
-   ```
-
-   This runs:
-   - API on `http://localhost:3001`
-   - React client on `http://localhost:3000`
-
-6. **Open the application**
-
-   Navigate to `http://localhost:3000` and sign in to start searching and saving heroes.
-
----
-
-## 🧩 Monorepo Scripts
-
-Root `package.json`:
-
-| **Command**         | **Description**                                      |
-|---------------------|------------------------------------------------------|
-| `npm run install-all` | Install dependencies for root, `api`, and `client` |
-| `npm run dev`       | Run API (`dev:api`) and client (`dev:client`) in parallel |
-| `npm run dev:api`   | Start the Express API in watch mode                  |
-| `npm run dev:client`| Start the React development server                   |
-| `npm run build`     | Build the React client for production                |
-| `npm test`          | Run client tests                                     |
-
-**API scripts** (`api/package.json`)
+You only need [Docker](https://docs.docker.com/get-started/get-docker/): Docker Desktop on Windows and macOS, or Docker Engine on Linux.
 
 ```bash
+git clone https://github.com/enekomb/HeroSearcher.git
+cd HeroSearcher
+docker compose up
+```
+
+The first time it takes a few minutes. Then open <http://localhost:8080>. You can play as a guest, and your cards stay in your computer. `docker compose down -v` deletes everything.
+
+## How it is built
+
+The first heroes came from comics, through an external service. Now the catalogue is my own: 201 characters of the public domain,
+from Hercules to Sherlock Holmes, by way of the Basque Mari and Basajaun. You can search for them in Spanish, Basque or English, and
+the code draws each portrait from the name.
+
+Passwords are protected with bcrypt and the session travels in a signed token.
+
+Coins and cards are decided on the server. If the browser said how many coins you have, opening the console would be enough to get
+rich.
+
+## How a battle is decided
+
+Cards fight from best to worst. The score of a card is the sum of its 6 statistics, changed by up to 15 % of luck:
+
+```js
+Math.round(strength * (MIN_LUCK + random() * LUCK_RANGE)); // 0.85 to 1.15
+```
+
+The server does all of it: the browser only says "play". Coins are checked and paid in a single step, so ten purchases at the
+same time cannot spend the same coins twice.
+
+## Without Docker
+
+Needs Node.js 22 or later.
+
+```bash
+npm run install:all
+cp api/.env.example api/.env      # then set JWT_SECRET
 cd api
-npm run dev        # Start API with nodemon
-npm run start      # Start API without nodemon
-npm run seed       # Seed initial data if applicable
-npm run db:generate
-npm run db:migrate
-npm run db:push
+npm run db:push                   # creates the database
+npm run dev
 ```
 
-**Client scripts** (`client/package.json`)
+And, in another terminal, `npm start --prefix client`. The client runs on port 3000 and the API on 3001.
 
 ```bash
-cd client
-npm start          # Start React dev server
-npm run build      # Build for production
-npm test           # Run React tests
+npm test                          # rules of the game and the whole API, on a temporary database
+```
+
+## API
+
+Everything except signing in needs the header `Authorization: Bearer <token>`.
+
+| Method     | Path                                     |                              |
+| ---------- | ---------------------------------------- | ---------------------------- |
+| POST       | `/api/auth/register` · `login` · `guest` | Open a session               |
+| GET        | `/api/me`                                | Current player               |
+| GET        | `/api/heroes/search?name=` · `random`    | Search · six random heroes   |
+| GET        | `/api/cards`                             | Cards of the player          |
+| POST       | `/api/cards/buy` · `/api/cards/:id/sell` | Buy a pack · sell a card     |
+| PUT        | `/api/deck`                              | Choose the cards of the deck |
+| GET · POST | `/api/matches`                           | History · play a match       |
+| GET · POST | `/api/favourites`                        | List · save a favourite      |
+| DELETE     | `/api/favourites/:id`                    | Remove a favourite           |
+
+## The code
+
+```
+api/
+  source/     server: accounts, game rules, battle, catalogue of heroes and routes
+  prisma/     database schema
+  test/       tests of the API
+docker/       how the containers start
+client/src/
+  pages/      one file for each screen
+  components/ cards, statistics and navigation
+  i18n/       texts and language switch
 ```
 
 ---
 
-## 🔭 Future Enhancements
+Since the bootcamp I have gone over it with the help of AI (Claude Code).
 
-- **Advanced search filters** (alignment, publisher, power thresholds).
-- **Hero comparison view** for side‑by‑side stat comparisons.
-- **Team builder** for assembling and persisting custom hero teams.
-- **PWA support** for offline usage and installable experience.
-- **Production OAuth flows** (Google/GitHub) with JWT-based sessions.
-- **Dockerized development and CI/CD pipeline** for automated builds and tests.
-
----
-
-## 📝 License
-
-This project is licensed under the **ISC License (2026)**.  
-See the `LICENSE` file in this repository for full details.
-
----
-
-## 🌐 Other Projects & Portfolio
-
-- **CoWorkoholics** – Full‑stack coworking space management platform with real-time room booking and calendar views:  
-  `https://github.com/enekomb/CoWorkoholics`
-- **ComicSants** – Internal POS and inventory management system for hobby stores:  
-  `https://github.com/enekomb/ComicSants`
-- **ComoSapiens** – Burger order management system with custom builder and real-time pricing:  
-  `https://github.com/enekomb/ComoSapiens`
-- **GitHub Portfolio** – Explore more projects and product case studies:  
-  `https://github.com/enekomb`
-
----
-
-**Made with ❤️ as part of the HeroSearcher product suite.**
-
+[ISC](LICENSE) · Eneko Muñoz Bordona
