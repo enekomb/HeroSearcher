@@ -1,0 +1,2 @@
+# Windows would add line endings that Linux cannot run.
+*.sh text eol=lf

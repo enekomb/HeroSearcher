@@ -1,0 +1,28 @@
+# "docker compose up" and open http://localhost:8080. Another port: PORT=9090 docker compose up
+name: herosearcher
+
+services:
+  api:
+    build:
+      context: .
+      target: api
+    volumes:
+      - data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/api/health').then((answer) => process.exit(answer.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 3s
+      retries: 20
+
+  # Only this computer can open it.
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - "127.0.0.1:${PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  data:
