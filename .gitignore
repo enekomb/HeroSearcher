@@ -11,8 +11,8 @@
 /coverage
 
 # production
-/build
-/client/build
+/dist
+/client/dist
 
 # misc
 .DS_Store

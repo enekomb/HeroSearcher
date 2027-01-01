@@ -1,3 +1,5 @@
+import { BASE_PATH } from "./basePath";
+
 const TOKEN_KEY = "hs_token";
 export const SESSION_EXPIRED = "session-expired";
 
@@ -40,7 +42,7 @@ async function request(path, { method = "GET", body } = {}) {
   if (sessionToken) headers.Authorization = `Bearer ${sessionToken}`;
   let response;
   try {
-    response = await fetch(`${process.env.PUBLIC_URL}/api${path}`, {
+    response = await fetch(`${BASE_PATH}/api${path}`, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,

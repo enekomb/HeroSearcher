@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { BASE_PATH } from "./basePath";
 import Navigation from "./components/Navigation";
 import { TEXTS, describeError } from "./i18n/texts";
 import useTranslate from "./i18n/useTranslate";
@@ -66,7 +67,7 @@ export default function App() {
 
   return (
     <SessionProvider>
-      <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <BrowserRouter basename={BASE_PATH}>
         <a className="skip-link" href="#content">
           {translate(TEXTS.navigation.skipToContent)}
         </a>
