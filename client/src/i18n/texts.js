@@ -40,9 +40,9 @@ export const TEXTS = {
     learnMore: { es: "Saber más", eu: "Gehiago jakin", en: "Learn more" },
     featuresTitle: { es: "Qué puedes hacer", eu: "Zer egin dezakezun", en: "What you can do" },
     note: {
-      es: "Proyecto de portfolio. Entra con un apodo y una contraseña que no uses en otro sitio, o como invitado: esas cuentas se borran a los 7 días. Los retratos están inventados: no son los de los personajes reales.",
-      eu: "Portfolioko proiektua. Sartu ezizen batekin eta beste inon erabiltzen ez duzun pasahitz batekin, edo gonbidatu gisa: kontu horiek 7 egunera ezabatzen dira. Erretratuak asmatuak dira: ez dira benetako pertsonaienak.",
-      en: "Portfolio project. Sign in with a nickname and a password you use nowhere else, or as a guest: those accounts are deleted after 7 days. The portraits are invented: they are not those of the real characters.",
+      es: "Proyecto de portfolio. Entra con un apodo y una contraseña que no uses en otro sitio, o como invitado: esas cuentas caducan a los 7 días. Los retratos están inventados: no son los de los personajes reales.",
+      eu: "Portfolioko proiektua. Sartu ezizen batekin eta beste inon erabiltzen ez duzun pasahitz batekin, edo gonbidatu gisa: kontu horiek 7 egunera iraungitzen dira. Erretratuak asmatuak dira: ez dira benetako pertsonaienak.",
+      en: "Portfolio project. Sign in with a nickname and a password you use nowhere else, or as a guest: those accounts expire after 7 days. The portraits are invented: they are not those of the real characters.",
     },
   },
   features: [
@@ -101,9 +101,9 @@ export const TEXTS = {
     or: { es: "o", eu: "edo", en: "or" },
     guest: { es: "Entrar como invitado", eu: "Sartu gonbidatu gisa", en: "Continue as a guest" },
     note: {
-      es: "Es una demo: no uses una contraseña real. Solo se guarda su huella (bcrypt), para que puedas volver a tus cartas y monedas. Las cuentas de invitado se borran a los 7 días.",
-      eu: "Demo bat da: ez erabili benetako pasahitzik. Haren hatz-marka (bcrypt) baino ez da gordetzen, zure karta eta txanponetara itzuli ahal izateko. Gonbidatuen kontuak 7 egunera ezabatzen dira.",
-      en: "This is a demo: do not use a real password. Only its hash (bcrypt) is stored, so that you can come back to your cards and coins. Guest accounts are deleted after 7 days.",
+      es: "Es una demo: no uses una contraseña real. Solo se guarda su huella (bcrypt), para que puedas volver a tus cartas y monedas. Las cuentas de invitado caducan a los 7 días.",
+      eu: "Demo bat da: ez erabili benetako pasahitzik. Haren hatz-marka (bcrypt) baino ez da gordetzen, zure karta eta txanponetara itzuli ahal izateko. Gonbidatuen kontuak 7 egunera iraungitzen dira.",
+      en: "This is a demo: do not use a real password. Only its hash (bcrypt) is stored, so that you can come back to your cards and coins. Guest accounts expire after 7 days.",
     },
   },
   statistics: {
